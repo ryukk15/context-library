@@ -1,4 +1,4 @@
-# Context Library
+<p align="center"><img src="assets/banner.svg" alt="Context Library" width="560"></p>
 
 Turn documentation websites and PDFs into a Markdown library that your app's agent reads instead of searching the web. It works offline and covers only what your app needs.
 
