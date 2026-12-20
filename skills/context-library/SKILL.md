@@ -1,6 +1,7 @@
 ---
 name: context-library
 description: Turns documentation websites and local files (Markdown, HTML, PDF) into a compact, verified Markdown knowledge library that an app's agent or analysis engine reads offline instead of searching the web. Use when the user says "build a context library", "turn these docs into markdown for my agent", "give my app's assistant the docs", "make an offline knowledge base", or wants engine issue IDs mapped to advice. Not for answering one-off questions about a website.
+license: MIT
 compatibility: Needs Python 3.10+, network access for web sources, and uv (or a venv with markitdown[pdf], requests, and PyYAML).
 ---
 

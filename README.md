@@ -96,3 +96,7 @@ The skill finishes by connecting your agents. It writes a short block into `AGEN
 - [Skill workflow](skills/context-library/SKILL.md)
 - [Library specification](skills/context-library/references/library-specification.md)
 - [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+## License
+
+[MIT](LICENSE)
