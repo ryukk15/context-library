@@ -24,7 +24,7 @@ from markitdown import MarkItDown
 
 AGENT = "context-library-collector"
 MAX_BYTES = 10 * 1024 * 1024  # 10 MB cap per page avoids downloading huge binaries or archives
-MIN_TEXT = 200  # pages under 200 chars of body text are usually JS shells or empty stubs
+MIN_TEXT = 200  # web pages under 200 chars of body text are usually JS shells or empty stubs
 TIMEOUT = 30  # seconds per HTTP request so hung hosts fail cleanly
 ASSETS = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".css", ".js", ".json",
           ".xml", ".zip", ".gz", ".woff", ".woff2", ".mp4", ".webm")
@@ -194,7 +194,7 @@ def collect(sources, build, max_pages=200, delay=1.0, fetch=http_fetch):
         records[url] = {"url": url, "file": "", "sha256": "", "fetched": today,
                         "status": "missed", "reason": reason, "change": change}
 
-    def read(url, body, suffix):
+    def read(url, body, suffix, minimum=MIN_TEXT):
         if count >= max_pages:
             return miss(url, "page limit")
         if len(body) > MAX_BYTES:
@@ -203,8 +203,8 @@ def collect(sources, build, max_pages=200, delay=1.0, fetch=http_fetch):
             text = _convert(body, suffix)
         except Exception as error:  # a converter failure is a missed page, not a crash
             return miss(url, f"conversion failed: {error}")
-        if len(text.strip()) < MIN_TEXT:
-            return miss(url, "empty content (under 200 characters; may need JavaScript)")
+        if len(text.strip()) < minimum:
+            return miss(url, "empty content" if minimum == 1 else "empty content (under 200 characters; may need JavaScript)")
         keep(url, text)
 
     web, queue, scopes = _Web(fetch, delay), [], []
@@ -221,7 +221,7 @@ def collect(sources, build, max_pages=200, delay=1.0, fetch=http_fetch):
             if not file.exists():
                 miss(url, "not found (only http, https and local paths are accepted)")
             elif file.is_file() and file.suffix.lower() in LOCAL:
-                read(url, file.read_bytes(), file.suffix.lower())
+                read(url, file.read_bytes(), file.suffix.lower(), minimum=1)
 
     def key(url):  # a page and its .md twin are one page
         return url.removesuffix(".md").rstrip("/")

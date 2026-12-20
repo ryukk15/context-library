@@ -1,0 +1,15 @@
+{
+  "name": "context-library",
+  "owner": { "name": "Rajvir", "url": "https://github.com/ryukk15" },
+  "description": "Context Library as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "context-library",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Turn documentation websites and PDFs into a Markdown knowledge library an agent can read instead of searching the web.",
+      "category": "productivity",
+      "keywords": ["documentation", "knowledge-base", "markdown"]
+    }
+  ]
+}

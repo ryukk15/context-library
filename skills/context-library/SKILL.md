@@ -1,6 +1,6 @@
 ---
 name: context-library
-description: Turns documentation websites and local files (Markdown, HTML, PDF) into a compact, verified OKF Markdown knowledge library that an app's LLM agent or analysis engine reads offline instead of searching the web. Use when building, updating, or auditing a knowledge base or offline docs for an agent, giving an app's assistant product documentation or design guidelines, or mapping engine issue IDs to advice.
+description: Turns documentation websites and local files (Markdown, HTML, PDF) into a compact, verified Markdown knowledge library that an app's agent or analysis engine reads offline instead of searching the web. Use when the user says "build a context library", "turn these docs into markdown for my agent", "give my app's assistant the docs", "make an offline knowledge base", or wants engine issue IDs mapped to advice. Not for answering one-off questions about a website.
 compatibility: Needs Python 3.10+, network access for web sources, and uv (or a venv with markitdown[pdf], requests, and PyYAML).
 ---
 
@@ -119,6 +119,15 @@ This writes a marked block into `AGENTS.md` and adds `@AGENTS.md` to `CLAUDE.md`
 For an app with its own agent, give that agent the same instruction:
 
 > "Answer using only the files in `<library-path>`. Start by reading `<library-path>/index.md` to pick the source, then that source's `index.md` to pick the entry (or use `Grep` directly for an exact setting, flag, or field name). If no entry covers the question, say so."
+
+## Example
+
+User: "My After Effects tips app should answer 'how do I add a CC?' from docs, not the web. Docs: https://helpx.adobe.com/after-effects/"
+
+1. Ask for two or three sample questions. Collect the site into `build/`.
+2. Plan topics and write entries under `library/after_effects_docs/<topic>/`.
+3. Run `check.py` until 0 failures, report coverage, then run `connect.py`.
+4. The app's agent now answers from `library/` and says so when no entry covers a question.
 
 ## Gotchas
 

@@ -1,0 +1,13 @@
+{
+  "name": "context-library",
+  "version": "0.1.0",
+  "description": "Turn documentation websites and PDFs into a Markdown knowledge library an agent can read instead of searching the web.",
+  "author": { "name": "Rajvir", "url": "https://github.com/ryukk15" },
+  "repository": "https://github.com/ryukk15/context-library",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Context Library",
+    "shortDescription": "Docs and PDFs into a Markdown library your agent reads.",
+    "category": "Productivity"
+  }
+}
